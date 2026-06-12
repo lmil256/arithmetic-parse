@@ -4,9 +4,9 @@
 #include <string.h>
 #include "tree.h"
 
-static void print_node(NodePtr, const char *, int);
+static void node_print(NodePtr, const char *, int);
 
-NodePtr create_node(NODE_TYPE type)
+NodePtr node_create(NODE_TYPE type)
 {
 	NodePtr node = malloc(sizeof(struct _Node));
 	node->type = type;
@@ -19,16 +19,16 @@ NodePtr create_node(NODE_TYPE type)
 	return node;
 }
 
-void delete_tree(NodePtr root)
+void node_delete(NodePtr root)
 {
 	if (root->lchild != NULL)
-		delete_tree(root->lchild);
+		node_delete(root->lchild);
 	if (root->rchild != NULL)
-		delete_tree(root->rchild);
+		node_delete(root->rchild);
 	free(root);
 }
 
-int eval_tree(NodePtr root)
+int tree_eval(NodePtr root)
 {
 	int lval;
 	int rval;
@@ -36,8 +36,8 @@ int eval_tree(NodePtr root)
 	if (root->type == NODE_NUMBER)
 		return root->ival;
 
-	lval = eval_tree(root->lchild);
-	rval = eval_tree(root->rchild);
+	lval = tree_eval(root->lchild);
+	rval = tree_eval(root->rchild);
 	
 	switch (root->cval)
 	{
@@ -53,23 +53,23 @@ int eval_tree(NodePtr root)
 			return (int) round(pow(lval, rval));
 		default:
 			fprintf(stderr, "Invalid operator on tree: '%c'\n", root->cval);
-			exit(1);
+			exit(EXIT_FAILURE);
 	}
 }
 
-void print_tree(NodePtr root)
+void tree_print(NodePtr root)
 {
 	if (root->type == NODE_OPERATOR)
 	{
 		printf("%c\n", root->cval);
-		print_node(root->rchild, "", 1);
-		print_node(root->lchild, "", 0);
+		node_print(root->rchild, "", 1);
+		node_print(root->lchild, "", 0);
 	}
 	else
 		printf("%d\n", root->ival);
 }
 
-static void print_node(NodePtr node, const char *indent, int first)
+static void node_print(NodePtr node, const char *indent, int first)
 {
 	char new_indent[STR_SIZE];
 	strncpy(new_indent, indent, STR_SIZE);
@@ -91,7 +91,7 @@ static void print_node(NodePtr node, const char *indent, int first)
 		printf("%c\n", node->cval);
 
 	if (node->rchild != NULL)
-		print_node(node->rchild, new_indent, 1);
+		node_print(node->rchild, new_indent, 1);
 	if (node->lchild != NULL)
-		print_node(node->lchild, new_indent, 0);
+		node_print(node->lchild, new_indent, 0);
 }

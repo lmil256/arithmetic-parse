@@ -1,4 +1,4 @@
-CFLAGS = -Wall -g
+CFLAGS = -Wall
 objects = main.o lexer.o parse.o tree.o
 
 parse: $(objects)

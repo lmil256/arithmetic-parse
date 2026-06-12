@@ -3,14 +3,6 @@
 #include <stdlib.h>
 #include "lexer.h"
 
-const char *TOKEN_TYPE_STR[] =
-{
-	[TOKEN_NONE] = "TOKEN_NONE",
-	[TOKEN_NUMBER] = "TOKEN_NUMBER",
-	[TOKEN_OPERATOR] = "TOKEN_OPERATOR",
-	[TOKEN_PAREN] = "TOKEN_PAREN",
-};
-
 struct _Lexer
 {
 	Token curr_token;
@@ -24,7 +16,7 @@ static char input_next(LexerPtr);
 static void read_next(LexerPtr);
 static void read_number(LexerPtr);
 
-LexerPtr create_lexer(const char *input)
+LexerPtr lexer_create(const char *input)
 {
 	LexerPtr lexer = malloc(sizeof(struct _Lexer));
 
@@ -33,6 +25,11 @@ LexerPtr create_lexer(const char *input)
 	read_next(lexer);
 
 	return lexer;
+}
+
+void lexer_delete(LexerPtr lexer)
+{
+	free(lexer);
 }
 
 int lexer_eof(LexerPtr lexer)
@@ -111,6 +108,7 @@ static void read_next(LexerPtr lexer)
 		default:
 			fprintf(stderr, "Unexpected character '%c' at position %d\n",
 					input_peek(lexer), lexer->input_pos);
+			exit(EXIT_FAILURE);
 
 	}
 }

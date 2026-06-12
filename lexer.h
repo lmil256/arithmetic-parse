@@ -19,13 +19,12 @@ typedef struct
 	};
 } Token;
 
-extern const char *TOKEN_TYPE_STR[];
-
 typedef struct _Lexer *LexerPtr;
 
-LexerPtr create_lexer(const char *);
+LexerPtr lexer_create(const char *);
+void lexer_delete(LexerPtr);
 int lexer_eof(LexerPtr);
-Token lexer_next();
-Token lexer_peek();
+Token lexer_next(LexerPtr);
+Token lexer_peek(LexerPtr);
 
 #endif

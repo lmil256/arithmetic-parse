@@ -23,9 +23,9 @@ struct _Node
 	};
 };
 
-NodePtr create_node(NODE_TYPE);
-void delete_tree(NodePtr);
-int eval_tree(NodePtr);
-void print_tree(NodePtr);
+NodePtr node_create(NODE_TYPE);
+void node_delete(NodePtr);
+int tree_eval(NodePtr);
+void tree_print(NodePtr);
 
 #endif

@@ -13,10 +13,10 @@ int main()
 	{
 		fgets(expr, EXPR_SIZE, stdin);
 		NodePtr root = parse(expr);
-		print_tree(root);
-		printf("%d\n", eval_tree(root));
-		delete_tree(root);
+		tree_print(root);
+		printf("%d\n", tree_eval(root));
+		node_delete(root);
 	}
 
-	return 0;
+	return EXIT_SUCCESS;
 }
